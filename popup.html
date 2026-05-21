@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Apply Helper</title>
+    <link rel="stylesheet" type="text/css" href="popup.css">
+</head>
+<body>
+    <h1>Job Apply Helper</h1>
+
+    <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'Profile')">Profile</button>
+        <button class="tablinks" onclick="openTab(event, 'Resume')">Resume Customizer</button>
+        <button class="tablinks" onclick="openTab(event, 'Jobs')">Job Tracker</button>
+    </div>
+
+    <!-- Profile Tab -->
+    <div id="Profile" class="tab-content" style="display: block;">
+        <div class="form-container">
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input id="first-name" type="text"/>
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input id="last-name" type="text"/>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email"/>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input id="phone" type="tel"/>
+            </div>
+             <div class="form-group">
+                <label for="salary">Salary</label>
+                <input id="salary" type="text"/>
+            </div>
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input id="location" type="text"/>
+            </div>
+            <button id="save-profile" class="btn-primary">Save Profile</button>
+        </div>
+    </div>
+
+    <!-- Resume Customizer Tab -->
+    <div id="Resume" class="tab-content">
+        <div class="resume-customizer">
+            <div class="form-group">
+                <label for="resume-upload">Upload Resume (.docx only)</label>
+                <input type="file" id="resume-upload" accept=".docx">
+            </div>
+            <div class="form-group">
+                <label for="job-description">Paste Job Description</label>
+                <textarea id="job-description" rows="6"></textarea>
+            </div>
+            <button id="customize-resume" class="btn-primary">Customize Resume</button>
+        </div>
+        <div class="api-keys">
+            <h3>API Key Settings</h3>
+            <div class="form-group">
+                <label for="api-provider">Select AI Provider</label>
+                <select id="api-provider">
+                    <option value="free">Free Model (Limited)</option>
+                    <option value="gemini">Gemini</option>
+                    <option value="claude">Claude</option>
+                    <option value="openai">OpenAI/Codex</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="api-key">API Key</label>
+                <input type="text" id="api-key" placeholder="Enter your API key">
+            </div>
+            <button id="save-api-key" class="btn-secondary">Save Key</button>
+        </div>
+    </div>
+
+    <!-- Job Tracker Tab -->
+    <div id="Jobs" class="tab-content">
+        <div class="job-tracker">
+            <h3>Applied Jobs</h3>
+            <table id="job-tracker-table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Job entries will be added here -->
+                </tbody>
+            </table>
+            <div class="form-container" style="margin-top: 20px;">
+                 <div class="form-group">
+                    <label for="company-name">Company Name</label>
+                    <input type="text" id="company-name">
+                </div>
+                <div class="form-group">
+                    <label for="role-title">Role</label>
+                    <input type="text" id="role-title">
+                </div>
+                <div class="form-group">
+                    <label for="job-status">Status</label>
+                    <select id="job-status">
+                        <option>Applied</option>
+                        <option>Interview</option>
+                        <option>Rejected</option>
+                        <option>Offer</option>
+                    </select>
+                </div>
+                <button id="add-job" class="btn-primary">Add Job</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

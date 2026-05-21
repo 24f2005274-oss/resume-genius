@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve job_bender
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/job-bender-main/backend
+Environment="PATH=/home/ubuntu/job-bender-main/backend/venv/bin"
+ExecStart=/home/ubuntu/job-bender-main/backend/venv/bin/gunicorn -k uvicorn.workers.UvicornWorker -w 4 app.main:app -b 0.0.0.0:8000
+
+[Install]
+WantedBy=multi-user.target
