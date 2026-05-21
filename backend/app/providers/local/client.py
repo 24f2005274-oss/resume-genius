@@ -222,29 +222,5 @@ Best regards,
 
     def predict_interview_questions(self, job_description: str) -> list[str]:
         """Predict likely interview questions based on job description."""
-        keywords = self._extract_keywords(job_description)
-        
-        questions = [
-            f"Can you tell us about your experience with {keywords[0] if keywords else 'the technologies'}?",
-            f"How have you applied {keywords[1] if len(keywords) > 1 else 'your skills'} in a real-world scenario?",
-            "What is your greatest professional achievement and why are you proud of it?",
-            "How do you approach learning new technologies or tools?",
-            "Describe a situation where you had to overcome a significant challenge at work.",
-            "How do you collaborate with team members and handle disagreements?",
-            "What are your career goals for the next 3-5 years?",
-            "Why are you interested in this role and our company specifically?",
-            "How do you prioritize and manage multiple projects simultaneously?",
-            "Tell us about a time you received critical feedback and how you handled it."
-        ]
-        
-        return questions
-
-    def _mock_interview_questions(self) -> list[str]:
-        """Return mock interview questions as fallback."""
-        return [
-            "Tell me about your experience with the key technologies mentioned in this role",
-            "How would you approach a challenging project in this position?",
-            "What attracted you to this role and company?",
-            "Describe a time you had to learn a new technology quickly",
-            "How do you handle working in a team environment?"
-        ]
+        # This feature has been removed in favor of focusing on resume customization
+        return []

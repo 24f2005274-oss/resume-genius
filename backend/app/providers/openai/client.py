@@ -62,4 +62,4 @@ class OpenAIProvider(AIProvider):
 
     def predict_interview_questions(self, job_description: str) -> list[str]:
         # To be implemented
-        return ["Mock OpenAI interview question"]
+        return []

@@ -24,4 +24,5 @@ class GeminiProvider(AIProvider):
         return "Mock Gemini cover letter"
 
     def predict_interview_questions(self, job_description: str) -> list[str]:
-        return ["Mock Gemini interview question"]
+        # This feature has been removed
+        return []

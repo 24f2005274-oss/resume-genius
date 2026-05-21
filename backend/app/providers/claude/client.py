@@ -72,5 +72,5 @@ class ClaudeProvider(AIProvider):
         return "Mock Claude cover letter"
 
     def predict_interview_questions(self, job_description: str) -> list[str]:
-        # To be implemented
-        return ["Mock Claude interview question"]
+        # This feature has been removed
+        return []
