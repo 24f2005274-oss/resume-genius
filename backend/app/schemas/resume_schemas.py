@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
-from .models import SuggestionStatus
+from app.models.models import SuggestionStatus
 
 class CustomizationRequest(BaseModel):
 # ... existing code ...

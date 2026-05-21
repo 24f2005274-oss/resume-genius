@@ -1,4 +1,4 @@
-from .session import Base
+from app.db.session import Base
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Enum as SQLAlchemyEnum, Text
 from sqlalchemy.orm import relationship
 import enum
@@ -20,7 +20,9 @@ class ResumeVersionStatus(str, enum.Enum):
 
 
 class User(Base):
-# ... existing code ...
+    __tablename__ = "users"
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True)
     hashed_password = Column(String, nullable=False)
     role = Column(SQLAlchemyEnum(UserRole), default=UserRole.user)
     resumes = relationship("Resume", back_populates="owner")
@@ -28,7 +30,9 @@ class User(Base):
 
 
 class Resume(Base):
-# ... existing code ...
+    __tablename__ = "resumes"
+    id = Column(Integer, primary_key=True, index=True)
+    filename = Column(String)
     content = Column(Text)
     s3_path = Column(String)
     owner_id = Column(Integer, ForeignKey("users.id"))
@@ -58,7 +62,10 @@ class Suggestion(Base):
 
 
 class JobApplication(Base):
-# ... existing code ...
+    __tablename__ = "job_applications"
+    id = Column(Integer, primary_key=True, index=True)
+    job_title = Column(String)
+    company = Column(String)
     job_link = Column(String, nullable=True)
     status = Column(String)
     date_applied = Column(DateTime, default=datetime.utcnow)
@@ -66,7 +73,9 @@ class JobApplication(Base):
 
 
 class ApiKey(Base):
-# ... existing code ...
+    __tablename__ = "api_keys"
+    id = Column(Integer, primary_key=True, index=True)
+    provider = Column(String)
     encrypted_key = Column(String)
     owner_id = Column(Integer, ForeignKey("users.id"))
     owner = relationship("User", back_populates="api_keys")

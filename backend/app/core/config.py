@@ -1,5 +1,3 @@
-from pydantic import BaseSettings
-
 import os
 from dotenv import load_dotenv
 
@@ -8,6 +6,7 @@ load_dotenv()
 class Settings:
     PROJECT_NAME: str = "Resume Genius"
     PROJECT_VERSION: str = "1.0.0"
+    API_V1_STR: str = "/api/v1"
 
     DATABASE_URL = os.getenv("DATABASE_URL")
     SECRET_KEY = os.getenv("SECRET_KEY")
