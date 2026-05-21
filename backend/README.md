@@ -1,6 +1,6 @@
-# Job Bender Backend
+# Resume Genius Backend
 
-This is the backend for the Job Bender AI career assistant.
+This is the backend for the Resume Genius AI career assistant.
 
 ## Local Development Setup
 
@@ -57,17 +57,17 @@ This is the backend for the Job Bender AI career assistant.
 
 ### Using Systemd
 
-1.  Copy the `job_bender.service` file to `/etc/systemd/system/`.
-2.  Reload the systemd daemon: `systemctl daemon-reload`
-3.  Start the service: `systemctl start job_bender`
-4.  Enable the service to start on boot: `systemctl enable job_bender`
+1.  Copy the `resume_genius.service` file to `/etc/systemd/system/`.
+2.  Reload systemd: `systemctl daemon-reload`
+3.  Start the service: `systemctl start resume_genius`
+4.  Enable the service to start on boot: `systemctl enable resume_genius`
 
 ### Nginx Configuration
 
-1.  Copy the `nginx.conf` to `/etc/nginx/sites-available/job_bender`.
+1.  Copy the `nginx.conf` to `/etc/nginx/sites-available/resume_genius`.
 2.  Create a symbolic link to `sites-enabled`:
     ```bash
-    ln -s /etc/nginx/sites-available/job_bender /etc/nginx/sites-enabled
+    ln -s /etc/nginx/sites-available/resume_genius /etc/nginx/sites-enabled
     ```
 3.  Test the Nginx configuration: `nginx -t`
 4.  Restart Nginx: `systemctl restart nginx`
