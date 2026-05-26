@@ -70,37 +70,37 @@ class Operator {
         });
     }
     fill() {
-        chrome.storage.local.get(["profile"], (result) => {
+        chrome.storage.local.get(["userProfile"], (result) => {
+            if (!result.userProfile) return;
             let regexValues = [{
                 name: "first name",
                 regex: "\\bfirst[\\s_-]*name\\b",
-                value: result.profile.firstName,
+                value: result.userProfile.firstName,
             }, {
                 name: "last name",
                 regex: "\\blast[\\s_-]*name\\b",
-                value: result.profile.lastName,
+                value: result.userProfile.lastName,
             }, {
                 name: "full name",
                 regex: "\\bfull[\\s_-]*name\\b",
-                value: [result.profile.firstName, result.profile.lastName].filter(Boolean).join(" "),
+                value: [result.userProfile.firstName, result.userProfile.lastName].filter(Boolean).join(" "),
             }, {
                 name: "email",
                 regex: "\\bemail\\b",
-                value: result.profile.email,
+                value: result.userProfile.email,
             }, {
                 name: "phone",
-                regex: "\\phone\\b",
-                value: result.profile.phone,
+                regex: "\\bphone\\b",
+                value: result.userProfile.phone,
             }, {
                 name: "salary",
                 regex: "\\bsalary\\b",
-                value: result.profile.salary,
+                value: result.userProfile.salary,
             }, {
                 name: "location",
                 regex: "\\bcity|location\\b",
-                value: result.profile.location,
+                value: result.userProfile.location,
             }, ];
-            console.log(this.finder)
             this.finder.regexValues = regexValues;
             this.finder.searchElements();
             if (this.finder.count > 2) {
@@ -110,7 +110,9 @@ class Operator {
     }
     fillResume() {
         chrome.storage.local.get(["resume"], (result) => {
+            if (!result.resume) return;
             const fileInput = document.querySelector("input[type=file]");
+            if (!fileInput) return;
             const metadata = {
                 type: result.resume.type,
             };
@@ -118,14 +120,9 @@ class Operator {
             const file = new File([blob], result.resume.name, metadata);
             const fileList = new DataTransfer();
             fileList.items.add(file);
-            if (fileInput) {
-                fileInput.files = fileList.files;
-                const event = new Event("change", {
-                    bubbles: true
-                });
-                fileInput.dispatchEvent(event);
-            }
-            console.log(fileInput.files);
+            fileInput.files = fileList.files;
+            const event = new Event("change", { bubbles: true });
+            fileInput.dispatchEvent(event);
         });
     }
 }

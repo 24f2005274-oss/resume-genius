@@ -1,121 +1,189 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Job Apply Helper</title>
-    <link rel="stylesheet" type="text/css" href="popup.css">
+  <meta charset="UTF-8">
+  <title>Job Apply Helper</title>
+  <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-    <h1>Job Apply Helper</h1>
+  <div class="app">
 
-    <div class="tab">
-        <button class="tablinks active" onclick="openTab(event, 'Profile')">Profile</button>
-        <button class="tablinks" onclick="openTab(event, 'Resume')">Resume Customizer</button>
-        <button class="tablinks" onclick="openTab(event, 'Jobs')">Job Tracker</button>
+    <header class="app-header">
+      <div class="header-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        Job Apply Helper
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="profile">Profile</button>
+      <button class="tab-btn" data-tab="tailor">AI Tailor</button>
+      <button class="tab-btn" data-tab="tracker">Tracker</button>
+    </nav>
+
+    <!-- ── PROFILE TAB ─────────────────────────────── -->
+    <div id="tab-profile" class="tab-pane active">
+      <div class="section">
+        <div class="form-grid">
+          <div class="field">
+            <label>First Name</label>
+            <input id="first-name" type="text" placeholder="John">
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input id="last-name" type="text" placeholder="Doe">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="email" type="email" placeholder="john@example.com">
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input id="phone" type="tel" placeholder="+1 234 567 8900">
+          </div>
+          <div class="field">
+            <label>Salary Expectation</label>
+            <input id="salary" type="text" placeholder="$80,000">
+          </div>
+          <div class="field">
+            <label>Location / City</label>
+            <input id="location" type="text" placeholder="New York, NY">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="save-profile" class="btn-primary">Save Profile</button>
+          <button id="autofill-btn" class="btn-outline">⚡ Fill This Page</button>
+        </div>
+        <div id="profile-status" class="status-bar hidden"></div>
+      </div>
     </div>
 
-    <!-- Profile Tab -->
-    <div id="Profile" class="tab-content" style="display: block;">
-        <div class="form-container">
-            <div class="form-group">
-                <label for="first-name">First Name</label>
-                <input id="first-name" type="text"/>
-            </div>
-            <div class="form-group">
-                <label for="last-name">Last Name</label>
-                <input id="last-name" type="text"/>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input id="email" type="email"/>
-            </div>
-            <div class="form-group">
-                <label for="phone">Phone</label>
-                <input id="phone" type="tel"/>
-            </div>
-             <div class="form-group">
-                <label for="salary">Salary</label>
-                <input id="salary" type="text"/>
-            </div>
-            <div class="form-group">
-                <label for="location">Location</label>
-                <input id="location" type="text"/>
-            </div>
-            <button id="save-profile" class="btn-primary">Save Profile</button>
+    <!-- ── AI TAILOR TAB ───────────────────────────── -->
+    <div id="tab-tailor" class="tab-pane">
+      <div class="section">
+
+        <div class="field">
+          <label>Resume (.docx) — upload to extract text &amp; enable auto-attach</label>
+          <div class="file-drop" id="file-drop">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span id="file-label">Click or drag &amp; drop your .docx</span>
+            <input type="file" id="resume-upload" accept=".docx" hidden>
+          </div>
         </div>
+
+        <div class="field">
+          <label>Your Resume Text</label>
+          <textarea id="resume-text" rows="5" placeholder="Paste your resume text here, or upload a .docx above to auto-extract…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Job Description</label>
+          <textarea id="job-description" rows="5" placeholder="Paste the job description here…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>AI Provider</label>
+          <select id="api-provider">
+            <option value="free">🆓 Free — No API Key Needed</option>
+            <option value="groq">⚡ Groq — Llama 3 (Free API)</option>
+            <option value="gemini">🔷 Google Gemini Flash (Free API)</option>
+            <option value="openai">🤖 OpenAI GPT</option>
+            <option value="claude">🟣 Anthropic Claude</option>
+          </select>
+        </div>
+
+        <div class="field" id="api-key-wrap">
+          <label>API Key</label>
+          <div class="api-key-row">
+            <input type="password" id="api-key" placeholder="Paste your API key…">
+            <button id="save-api-key" class="btn-ghost">Save</button>
+          </div>
+          <span class="field-hint" id="provider-hint"></span>
+        </div>
+
+        <button id="tailor-btn" class="btn-primary btn-full">
+          <span id="tailor-btn-text">✨ Tailor My Resume</span>
+        </button>
+
+        <!-- Full-text result (AI providers) -->
+        <div id="tailor-result" class="result-card hidden">
+          <div class="result-header">
+            <span>✅ Tailored Resume</span>
+            <button id="copy-result" class="btn-small">📋 Copy</button>
+          </div>
+          <textarea id="result-text" rows="9" readonly></textarea>
+        </div>
+
+        <!-- Change-list result (free provider) -->
+        <div id="changes-card" class="result-card hidden">
+          <div class="result-header">
+            <span>💡 Suggested Improvements</span>
+            <span id="changes-count" class="badge"></span>
+          </div>
+          <div id="changes-content"></div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- Resume Customizer Tab -->
-    <div id="Resume" class="tab-content">
-        <div class="resume-customizer">
-            <div class="form-group">
-                <label for="resume-upload">Upload Resume (.docx only)</label>
-                <input type="file" id="resume-upload" accept=".docx">
-            </div>
-            <div class="form-group">
-                <label for="job-description">Paste Job Description</label>
-                <textarea id="job-description" rows="6"></textarea>
-            </div>
-            <button id="customize-resume" class="btn-primary">Customize Resume</button>
+    <!-- ── TRACKER TAB ─────────────────────────────── -->
+    <div id="tab-tracker" class="tab-pane">
+      <div class="section">
+
+        <div id="jobs-table-wrap">
+          <table id="job-tracker-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-tbody"></tbody>
+          </table>
+          <p id="no-jobs" class="empty-state" style="display:none">No jobs tracked yet — add one below.</p>
         </div>
-        <div class="api-keys">
-            <h3>API Key Settings</h3>
-            <div class="form-group">
-                <label for="api-provider">Select AI Provider</label>
-                <select id="api-provider">
-                    <option value="free">Free Model (Limited)</option>
-                    <option value="gemini">Gemini</option>
-                    <option value="claude">Claude</option>
-                    <option value="openai">OpenAI/Codex</option>
-                </select>
+
+        <div class="add-job-card">
+          <p class="card-label">Add Job</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Company</label>
+              <input id="company-name" type="text" placeholder="Google">
             </div>
-            <div class="form-group">
-                <label for="api-key">API Key</label>
-                <input type="text" id="api-key" placeholder="Enter your API key">
+            <div class="field">
+              <label>Role</label>
+              <input id="role-title" type="text" placeholder="Software Engineer">
             </div>
-            <button id="save-api-key" class="btn-secondary">Save Key</button>
+            <div class="field">
+              <label>Job Link</label>
+              <input id="job-link" type="url" placeholder="https://…">
+            </div>
+            <div class="field">
+              <label>Status</label>
+              <select id="job-status">
+                <option>Applied</option>
+                <option>Interview</option>
+                <option>Offer</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+          </div>
+          <button id="add-job" class="btn-primary">Add Job</button>
         </div>
+
+      </div>
     </div>
 
-    <!-- Job Tracker Tab -->
-    <div id="Jobs" class="tab-content">
-        <div class="job-tracker">
-            <h3>Applied Jobs</h3>
-            <table id="job-tracker-table">
-                <thead>
-                    <tr>
-                        <th>Company</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Date Applied</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Job entries will be added here -->
-                </tbody>
-            </table>
-            <div class="form-container" style="margin-top: 20px;">
-                 <div class="form-group">
-                    <label for="company-name">Company Name</label>
-                    <input type="text" id="company-name">
-                </div>
-                <div class="form-group">
-                    <label for="role-title">Role</label>
-                    <input type="text" id="role-title">
-                </div>
-                <div class="form-group">
-                    <label for="job-status">Status</label>
-                    <select id="job-status">
-                        <option>Applied</option>
-                        <option>Interview</option>
-                        <option>Rejected</option>
-                        <option>Offer</option>
-                    </select>
-                </div>
-                <button id="add-job" class="btn-primary">Add Job</button>
-            </div>
-        </div>
-    </div>
+  </div>
 
-    <script src="popup.js"></script>
+  <div id="toast" class="toast hidden"></div>
+  <script src="popup.js"></script>
 </body>
 </html>

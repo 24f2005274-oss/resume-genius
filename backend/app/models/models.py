@@ -64,8 +64,8 @@ class Suggestion(Base):
 class JobApplication(Base):
     __tablename__ = "job_applications"
     id = Column(Integer, primary_key=True, index=True)
-    job_title = Column(String)
-    company = Column(String)
+    role_title = Column(String)
+    company_name = Column(String)
     job_link = Column(String, nullable=True)
     status = Column(String)
     date_applied = Column(DateTime, default=datetime.utcnow)
